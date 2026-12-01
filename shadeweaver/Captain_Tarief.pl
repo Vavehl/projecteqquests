@@ -53,23 +53,28 @@ sub EVENT_SAY {
 
 sub EVENT_ITEM {
   if (plugin::check_handin(\%itemcount, 30861 => 4)) { #Saurek Hopper Scales
-    quest::say("Excellent work, $name. Please take this as a reward."); #generic text
+    quest::say("What have we here? Aha! Look here everyone. $name has returned victorious! Well done. You are entitled to the reward for slaying the Saurek Hoppers. I hope all my trainees turn out as skilled as you. Perhaps you should consider hunting more difficult prey from now on.");
+    quest::emote("hands $name a pair of masterfully tailored hunting boots.");
     quest::summonitem(30870); #Hunting Leather Boots
     quest::faction(1513,10); #Guardians of Shar Vahl
     quest::exp(2500);
   }
   elsif (plugin::check_handin(\%itemcount, 30862 => 4)) { #Saurek Darkclaw Scales
-    quest::say("Excellent work, $name. Please take this as a reward."); #generic text
+    quest::say("So the hunter returns victorious. Well done! You have earned yourself a hunting bracer to protect you from the claws of the hoppers. I am sure many of your companions will revel in the feast you are able to provide them with the meat you have collected.");
     quest::summonitem(30867); #Hunting Leather Bracer
     quest::faction(1513,10); #Guardians of Shar Vahl
     quest::exp(2500);
   }
   elsif (plugin::check_handin(\%itemcount, 30863 => 4)) { #Saurek Shredder Scales
-    quest::say("Excellent work, $name. Please take this as a reward."); #generic text
+    quest::emote("blinks in astonishment. 'Perhaps the true shredder was you this time around, $name.' He chuckles, 'Well done, you have earned the reward.'");
+    quest::emote("hands $name a pair of masterfully tailored hunting sleeves.");
+    quest::say("Be sure to have your battle wounds tended to. I am sure you have many scars to show from hunting those shredders.");
     quest::summonitem(30866); #Hunting Leather Sleeves
     quest::faction(1513,10); #Guardians of Shar Vahl
     quest::exp(2500);
   }
+  # Saurek Deathmaw Scales (30864) -> Hunting Leather Leggings is left out:
+  # the leggings item is not in the PEQ database yet.
     #do all other handins first with plugin, then let it do disciplines
     plugin::try_tome_handins(\%itemcount, $class, 'Rogue');
     plugin::return_items(\%itemcount);
