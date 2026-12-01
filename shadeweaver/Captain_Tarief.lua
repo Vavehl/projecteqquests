@@ -59,8 +59,8 @@ function event_trade(e)
 		e.other:Faction(1513, 10); -- Guardians of Shar Vahl
 		e.other:QuestReward(e.self, 0, 0, 0, 0, 30866, 2500); -- Hunting Leather Sleeves
 	end
-	-- Saurek Deathmaw Scales (30864) -> Hunting Leather Leggings is left out:
-	-- the leggings item is not in the PEQ database yet.
+	-- Saurek Deathmaw Scales (30864) -> Hunting Leather Leggings is not in the PEQ database.
+	-- I'm not even sure this quest was ever able to be completed on live?
 
 	item_lib.return_items(e.self, e.other, e.trade);
 end
